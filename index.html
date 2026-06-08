@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Fade — LA's First After-Hours Barbershop · 3PM–2AM</title>
+  <meta name="description" content="Midnight Fade is Los Angeles' first after-hours barbershop. VIP cuts, fades, and beard work from 3PM to 2AM, daily. Walk-ins, mobile appointments, and online booking in West LA / Beverly Hills." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Social share -->
+  <meta property="og:title" content="Midnight Fade — After-Hours Barbershop, Los Angeles" />
+  <meta property="og:description" content="LA's first after-hours barbershop. Open 3PM–2AM daily. Reserve your chair." />
+  <meta property="og:image" content="assets/img/og.svg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07080d" />
+
+  <!-- Fonts: Fraunces (display) · Hanken Grotesk (body) · Martian Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Local business structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Midnight Fade",
+    "description": "Los Angeles' first after-hours barbershop. Open 3PM–2AM daily.",
+    "address": { "@type": "PostalAddress", "streetAddress": "10351 Santa Monica Blvd, Ste 100 Unit 24", "addressLocality": "Los Angeles", "addressRegion": "CA", "postalCode": "90025", "addressCountry": "US" },
+    "telephone": "+1-424-332-2211",
+    "openingHours": "Mo-Su 15:00-02:00",
+    "priceRange": "$$$",
+    "url": ""
+  }
+  </script>
+</head>
+<body>
+  <!-- Atmosphere layers -->
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Midnight Fade home">
+      <span>Midnight</span><b>Fade</b><span class="dot" aria-hidden="true"></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#concept">Concept</a>
+      <a href="#services">Services</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-right">
+      <span class="status" id="statusBadge" data-open="false" aria-live="polite">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="status-label">Checking hours…</span>
+      </span>
+      <a class="btn js-book" href="#visit" data-book>Book Now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero section wrap" aria-label="Intro">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow" data-anim="1">Los Angeles · Est. After Dark</p>
+          <h1>
+            <span class="l1" data-anim="2">Midnight</span>
+            <span class="l2" data-anim="3">Fade</span>
+          </h1>
+          <p class="sub" data-anim="4">The city's <b>first after-hours barbershop</b>. Premium fades, beard work, and hot-towel rituals — from 3PM until 2AM, every night.</p>
+          <div class="hero-cta" data-anim="5">
+            <a class="btn btn--lg js-book" href="#visit" data-book>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Reserve a Chair
+            </a>
+            <a class="btn btn--ghost btn--lg" href="tel:+14243322211">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call / Text
+            </a>
+          </div>
+          <div class="hero-meta" data-anim="5">
+            <div class="m"><div class="k">Hours</div><div class="v">3PM – 2AM Daily</div></div>
+            <div class="m"><div class="k">Neighborhood</div><div class="v">West LA · 90025</div></div>
+            <div class="m"><div class="k">Mobile</div><div class="v">We Come To You</div></div>
+          </div>
+        </div>
+
+        <!-- Live clock card -->
+        <aside class="clock-card" aria-label="Local time and open status">
+          <div class="clock-tick" id="clockTicks" aria-hidden="true"></div>
+          <div class="clock-face">
+            <div class="moon" aria-hidden="true">☾</div>
+            <div class="time" id="laTime">—:—</div>
+            <div class="zone">Los Angeles · PT</div>
+            <div class="open-line" id="openLine" data-open="false">Checking…</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Open Late</span><span>Walk-Ins Welcome</span><span>Mobile Cuts</span><span>VIP By Appointment</span><span>Skin Fades</span><span>Beard Sculpts</span>
+        <span>Open Late</span><span>Walk-Ins Welcome</span><span>Mobile Cuts</span><span>VIP By Appointment</span><span>Skin Fades</span><span>Beard Sculpts</span>
+      </div>
+    </div>
+
+    <!-- ============ CONCEPT ============ -->
+    <section class="section wrap" id="concept">
+      <div class="concept-grid">
+        <div class="concept-copy">
+          <p class="eyebrow gold" data-reveal>The Concept</p>
+          <h2 class="h-head" data-reveal data-delay="1">Your best cut<br>shouldn't keep <em>banker's hours.</em></h2>
+          <p class="lede" data-reveal data-delay="2">Most chairs go cold by six. Ours just warm up. Midnight Fade opened to serve the people who move after dark — the closers, the creatives, the night-shift crowd — with a private, unhurried, top-shelf cut.</p>
+          <p data-reveal data-delay="3" style="color:var(--muted);margin-top:18px">Walk in at 11PM. Book the room to yourself. Or have a barber meet you at the studio, the hotel, the set. The fade is the same caliber — the clock just finally fits your life.</p>
+        </div>
+        <div class="value-cards">
+          <article class="vcard" data-reveal data-delay="1">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>After-Hours, On Purpose</h3><p>Doors open at 3PM and stay open until 2AM — the only barbershop built around the night.</p></div>
+          </article>
+          <article class="vcard" data-reveal data-delay="2">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.4 5 5.6.7-4 3.9 1 5.5L12 14.8 6 17l1-5.5-4-3.9 5.6-.7z"/></svg></span>
+            <div><h3>VIP &amp; Private</h3><p>Reserve the floor for a quiet, focused session. No rush, no waiting room — just the work.</p></div>
+          </article>
+          <article class="vcard" data-reveal data-delay="3">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13l2-7h14l2 7"/><path d="M3 13h18v5H3z"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/></svg></span>
+            <div><h3>We Come To You</h3><p>Mobile appointments across the Westside. The chair travels — hotel, home, or on set.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section wrap" id="services">
+      <div class="sec-head">
+        <div class="left">
+          <p class="eyebrow" data-reveal>The Menu</p>
+          <h2 class="h-head" data-reveal data-delay="1">Services &amp; <em>pricing</em></h2>
+        </div>
+        <a class="btn btn--ghost js-book" href="#visit" data-book data-reveal data-delay="2">Book a Service</a>
+      </div>
+
+      <!-- REPLACE-ME: swap names, prices, and durations for your real menu. -->
+      <div class="svc-grid">
+        <article class="svc" data-reveal>
+          <div class="top"><h3>Signature Fade</h3><span class="price">$55</span></div>
+          <span class="dur">45 min</span>
+          <p>Skin, taper, or drop — blended to the millimeter and finished with a sharp, clean style.</p>
+        </article>
+        <article class="svc" data-reveal data-delay="1">
+          <div class="top"><h3>Beard Sculpt</h3><span class="price">$35</span></div>
+          <span class="dur">30 min</span>
+          <p>Line, shape, and hot-towel detail. Razored edges that hold their geometry for weeks.</p>
+        </article>
+        <article class="svc" data-reveal data-delay="2">
+          <div class="top"><h3>The Lineup</h3><span class="price">$25</span></div>
+          <span class="dur">20 min</span>
+          <p>A precision edge-up for the hairline and temples. In, sharpened, and back out the door.</p>
+        </article>
+        <article class="svc" data-reveal>
+          <div class="top"><h3>Hot-Towel Shave</h3><span class="price">$45</span></div>
+          <span class="dur">40 min</span>
+          <p>The full ritual — steamed towels, straight razor, and balm. Closer than close.</p>
+        </article>
+        <article class="svc feat" data-reveal data-delay="1">
+          <span class="tag">Signature</span>
+          <div class="top"><h3>The Midnight</h3><span class="price">$95</span></div>
+          <span class="dur">75 min</span>
+          <p>Fade, beard sculpt, hot-towel finish, and a private session. The whole experience, after dark.</p>
+        </article>
+        <article class="svc" data-reveal data-delay="2">
+          <div class="top"><h3>House Call</h3><span class="price">$140+</span></div>
+          <span class="dur">By Request</span>
+          <p>We bring the chair to you anywhere on the Westside. Pricing scales with travel &amp; party size.</p>
+        </article>
+      </div>
+      <p class="svc-foot">Prices shown are placeholders for layout — <span style="color:var(--gold)">edit them in <code style="font-family:var(--mono);font-size:.85em">index.html</code></span>. All services include consultation, wash, and style.</p>
+    </section>
+
+    <!-- ============ BARBERS ============ -->
+    <section class="section wrap" id="barbers">
+      <div class="sec-head">
+        <div class="left">
+          <p class="eyebrow gold" data-reveal>The Chairs</p>
+          <h2 class="h-head" data-reveal data-delay="1">Meet the <em>night crew</em></h2>
+        </div>
+      </div>
+      <!-- REPLACE-ME: swap portraits (assets/img/barber-*.svg), names, specialties, and IG links. -->
+      <div class="team-grid">
+        <article class="barber" data-reveal>
+          <img src="assets/img/barber-1.svg" alt="Portrait of Marco (placeholder)" loading="lazy" />
+          <div class="info">
+            <span class="role">Master Barber · Founder</span>
+            <h3>Marco</h3>
+            <a href="https://www.instagram.com/midnightfadebarbershop/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              @midnightfadebarbershop
+            </a>
+          </div>
+        </article>
+        <article class="barber" data-reveal data-delay="1">
+          <img src="assets/img/barber-2.svg" alt="Portrait of Ezra (placeholder)" loading="lazy" />
+          <div class="info">
+            <span class="role">Fades · Tapers</span>
+            <h3>Ezra</h3>
+            <a href="https://www.instagram.com/midnightfadebarbershop/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              @midnightfadebarbershop
+            </a>
+          </div>
+        </article>
+        <article class="barber" data-reveal data-delay="2">
+          <img src="assets/img/barber-3.svg" alt="Portrait of Dovi (placeholder)" loading="lazy" />
+          <div class="info">
+            <span class="role">Beards · Razor Work</span>
+            <h3>Dovi</h3>
+            <a href="https://www.instagram.com/midnightfadebarbershop/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              @midnightfadebarbershop
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section wrap" id="gallery">
+      <div class="sec-head">
+        <div class="left">
+          <p class="eyebrow" data-reveal>The Work</p>
+          <h2 class="h-head" data-reveal data-delay="1">Cuts from the <em>night shift</em></h2>
+        </div>
+        <a class="btn btn--ghost" href="https://www.instagram.com/midnightfadebarbershop/" target="_blank" rel="noopener" data-reveal data-delay="2">More on Instagram →</a>
+      </div>
+      <!-- REPLACE-ME: drop real photos in place of assets/img/cut-*.svg -->
+      <div class="gallery">
+        <figure data-reveal><img src="assets/img/cut-1.svg" alt="Skin fade (placeholder)" loading="lazy" /><figcaption>Skin Fade</figcaption></figure>
+        <figure data-reveal data-delay="1"><img src="assets/img/cut-2.svg" alt="Beard sculpt (placeholder)" loading="lazy" /><figcaption>Beard Sculpt</figcaption></figure>
+        <figure data-reveal data-delay="2"><img src="assets/img/cut-3.svg" alt="Lineup (placeholder)" loading="lazy" /><figcaption>The Lineup</figcaption></figure>
+        <figure data-reveal data-delay="1"><img src="assets/img/cut-4.svg" alt="Pompadour (placeholder)" loading="lazy" /><figcaption>Pompadour</figcaption></figure>
+        <figure data-reveal data-delay="2"><img src="assets/img/cut-5.svg" alt="Hot towel shave (placeholder)" loading="lazy" /><figcaption>Hot-Towel Shave</figcaption></figure>
+        <figure data-reveal data-delay="3"><img src="assets/img/cut-6.svg" alt="Textured crop (placeholder)" loading="lazy" /><figcaption>Textured Crop</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ RESERVE / VISIT ============ -->
+    <section class="section wrap reserve" id="visit">
+      <div class="sec-head">
+        <div class="left">
+          <p class="eyebrow gold" data-reveal>Reserve</p>
+          <h2 class="h-head" data-reveal data-delay="1">Claim your <em>chair</em></h2>
+          <p class="lede" data-reveal data-delay="2" style="margin-top:14px">Book online through Booksy, or call/text us directly. Last-minute and mobile appointments welcome.</p>
+        </div>
+      </div>
+
+      <div class="reserve-grid">
+        <!-- Booksy panel -->
+        <div class="panel" data-reveal>
+          <h3>Book Online</h3>
+          <p class="sub">Pick a service, a barber, and a time — confirmed instantly.</p>
+          <!-- Booksy widget mounts here; falls back to the card below until configured (see assets/js/main.js). -->
+          <div id="booksy-widget"></div>
+          <div class="reserve-cta">
+            <a class="btn btn--lg js-book" href="#" data-book>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Book with Booksy
+            </a>
+            <a class="btn btn--ghost btn--lg" href="sms:+14243322211">Text 424-332-2211</a>
+          </div>
+        </div>
+
+        <!-- Hours + location -->
+        <div class="panel" data-reveal data-delay="1">
+          <h3>Hours &amp; Location</h3>
+          <p class="sub">Open every night of the week.</p>
+          <ul class="hours" id="hoursList">
+            <li data-day="0"><span class="day">Sunday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="1"><span class="day">Monday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="2"><span class="day">Tuesday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="3"><span class="day">Wednesday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="4"><span class="day">Thursday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="5"><span class="day">Friday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+            <li data-day="6"><span class="day">Saturday</span><span class="time">3:00 PM – 2:00 AM</span></li>
+          </ul>
+          <div class="locate">
+            <div class="addr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span><b>Midnight Fade</b>10351 Santa Monica Blvd, Ste 100 Unit 24<br>Los Angeles, CA 90025</span>
+            </div>
+            <div class="map">
+              <iframe
+                title="Map to Midnight Fade"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=10351+Santa+Monica+Blvd,+Los+Angeles,+CA+90025&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section wrap" id="reviews">
+      <div class="sec-head">
+        <div class="left">
+          <p class="eyebrow" data-reveal>Word On The Street</p>
+          <h2 class="h-head" data-reveal data-delay="1">What the <em>regulars</em> say</h2>
+        </div>
+        <a class="btn btn--ghost" href="https://www.yelp.com/biz/midnight-fade-los-angeles-5" target="_blank" rel="noopener" data-reveal data-delay="2">Read on Yelp →</a>
+      </div>
+      <!-- REPLACE-ME: paste real reviews from Yelp/Google here. -->
+      <div class="reviews-grid">
+        <article class="review" data-reveal>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Booked a cut at midnight after a 14-hour day. Cleanest fade I've had in LA, and the place was calm as anything. This is the move."</blockquote>
+          <div class="by">— Placeholder Review</div>
+        </article>
+        <article class="review" data-reveal data-delay="1">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"They came to my hotel before a shoot at 1AM. Total pros, sharp lineup, zero fuss. Exactly what 'VIP' should mean."</blockquote>
+          <div class="by">— Placeholder Review</div>
+        </article>
+        <article class="review" data-reveal data-delay="2">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Finally a barbershop that gets the night owls. Beard sculpt and hot towel — felt like a private lounge. Already rebooked."</blockquote>
+          <div class="by">— Placeholder Review</div>
+        </article>
+      </div>
+      <p class="reviews-note">Reviews above are placeholders for layout. Replace with real quotes from your Yelp &amp; Google pages.</p>
+    </section>
+
+    <!-- ============ CTA STRIP ============ -->
+    <section class="cta-strip wrap">
+      <p class="eyebrow gold" data-reveal style="justify-content:center">The Night Is Young</p>
+      <h2 class="h-head" data-reveal data-delay="1">Sit in the <em>chair after dark.</em></h2>
+      <div class="cta-row" data-reveal data-delay="2">
+        <a class="btn btn--lg js-book" href="#visit" data-book>Reserve a Chair</a>
+        <a class="btn btn--neon btn--lg" href="tel:+14243322211">Call 424-332-2211</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="brand" style="display:inline-flex"><span>Midnight</span><b>Fade</b></div>
+          <p>Los Angeles' first after-hours barbershop. Premium fades, beards, and rituals — 3PM to 2AM, every night of the week.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#concept">The Concept</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#barbers">Barbers</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#visit">Reserve</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Find Us</h4>
+          <ul>
+            <li><a href="tel:+14243322211">424-332-2211</a></li>
+            <li><a href="sms:+14243322211">Text us</a></li>
+            <li><a href="https://www.instagram.com/midnightfadebarbershop/" target="_blank" rel="noopener">@midnightfadebarbershop</a></li>
+            <li><a href="https://maps.google.com/?q=10351+Santa+Monica+Blvd,+Los+Angeles,+CA+90025" target="_blank" rel="noopener">10351 Santa Monica Blvd</a></li>
+            <li>Los Angeles, CA 90025</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> Midnight Fade. All rights reserved.</span>
+        <span class="replace">Demo build — replace Booksy link, photos &amp; copy before launch.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
